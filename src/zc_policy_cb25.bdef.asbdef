@@ -1,0 +1,19 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_POLICY_CB25 alias Policy
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _Claims { create; }
+}
+
+define behavior for ZC_CLAIM_CB25 alias Claim
+{
+  use update;
+  use delete;
+
+  use association _Policy;
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for Policy'
+define service ZUI_POLICY_CB25 {
+  expose ZC_POLICY_CB25;
+  expose ZC_CLAIM_CB25  as Claim;
+}

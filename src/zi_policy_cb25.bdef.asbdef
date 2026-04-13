@@ -1,0 +1,65 @@
+unmanaged implementation in class zbp_i_policy_cb25 unique;
+strict ( 2 );
+
+define behavior for ZI_POLICY_CB25 alias Policy
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+
+  // Creates the child via the parent
+  association _Claims { create; }
+
+  // Ensure keys cannot be changed after creation
+  field ( readonly : update ) PolicyId;
+  // Admin fields should be read-only
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LastChangedBy;
+
+  // Map CDS fields to Database fields
+  mapping for zpolicy_cb25
+  {
+    PolicyId       = policy_id;
+    CustomerName   = customer_name;
+    PolicyType     = policy_type;
+    PremiumAmount  = premium_amount;
+    CurrencyCode   = currency_code;
+    StartDate      = start_date;
+    EndDate        = end_date;
+    Status         = status;
+    CreatedBy      = created_by;
+    CreatedAt      = created_at;
+    LastChangedBy  = last_changed_by;
+    LastChangedAt  = last_changed_at;
+  }
+}
+
+define behavior for ZI_CLAIM_CB25 alias Claim
+implementation in class zbp_i_policy_cb25 unique
+lock dependent by _Policy
+authorization dependent by _Policy
+{
+  update;
+  delete;
+
+  association _Policy;
+
+  field ( readonly : update ) ClaimId;
+  field ( readonly ) PolicyId; // Handled automatically by the parent association
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LastChangedBy;
+
+  mapping for zclaim_cb25
+  {
+    ClaimId        = claim_id;
+    PolicyId       = policy_id;
+    ClaimDate      = claim_date;
+    ClaimAmount    = claim_amount;
+    CurrencyCode   = currency_code;
+    ClaimStatus    = claim_status;
+    CreatedBy      = created_by;
+    CreatedAt      = created_at;
+    LastChangedBy  = last_changed_by;
+    LastChangedAt  = last_changed_at;
+  }
+}

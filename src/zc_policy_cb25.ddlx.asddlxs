@@ -1,0 +1,53 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Insurance Policy',
+                typeNamePlural: 'Insurance Policies',
+                title: { type: #STANDARD, value: 'PolicyId' },
+                description: { type: #STANDARD, value: 'CustomerName' } }
+}
+annotate view ZC_POLICY_CB25 with
+{
+  @UI.facet: [ 
+    { id: 'Policy', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Policy Details', position: 10 }
+  ]
+
+  @UI: { lineItem: [ { position: 10 } ], identification: [ { position: 10 } ] }
+  @EndUserText.label: 'Policy ID'
+  PolicyId;
+
+  @UI: { lineItem: [ { position: 20 } ], identification: [ { position: 20 } ] }
+  @EndUserText.label: 'Customer Name'
+  CustomerName;
+
+  @UI: { lineItem: [ { position: 30 } ], identification: [ { position: 30 } ] }
+  @EndUserText.label: 'Policy Type'
+  PolicyType;
+
+  @UI: { lineItem: [ { position: 40 } ], identification: [ { position: 40 } ] }
+  @EndUserText.label: 'Premium Amount'
+  PremiumAmount;
+
+  @UI.hidden: true
+  CurrencyCode;
+
+  @UI: { lineItem: [ { position: 50 } ], identification: [ { position: 50 } ] }
+  @EndUserText.label: 'Start Date'
+  StartDate;
+
+  @UI: { lineItem: [ { position: 60 } ], identification: [ { position: 60 } ] }
+  @EndUserText.label: 'End Date'
+  EndDate;
+
+  @UI: { lineItem: [ { position: 70 } ], identification: [ { position: 70 } ] }
+  @EndUserText.label: 'Status'
+  Status;
+  
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedBy;
+  @UI.hidden: true
+  LastChangedAt;
+}
